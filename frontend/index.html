@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeMind — AI-Powered Programming Assistant. Write, debug, explain, and optimize code with the power of Xiaomi MiMo.">
+    <meta name="theme-color" content="#0a0a0f">
+
+    <title>CodeMind — AI Programming Assistant</title>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="grid-lines"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- App Container -->
+    <div class="app-container">
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <a href="/" class="navbar-brand">
+                <div class="navbar-logo">🧠</div>
+                <div>
+                    <div class="navbar-title">CodeMind</div>
+                    <div class="navbar-subtitle">AI Programming Assistant</div>
+                </div>
+            </a>
+            <div class="navbar-actions">
+                <span class="model-badge">MiMo-V2.5-Pro</span>
+                <button id="theme-btn" class="btn btn-icon" title="Toggle Theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+                    </svg>
+                </button>
+                <button id="clear-btn" class="btn btn-icon" title="New Conversation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+            <!-- Chat Panel -->
+            <div class="chat-panel">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-header-title">
+                        <span class="dot"></span>
+                        <span>Ready to help</span>
+                    </div>
+                    <div class="chat-header-actions">
+                        <span class="model-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            Context: 100K
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Messages Area -->
+                <div id="messages-area" class="messages-area">
+
+                    <!-- Welcome Screen -->
+                    <div class="welcome-screen">
+                        <div class="welcome-icon">🧠</div>
+                        <h1 class="welcome-title">Welcome to CodeMind</h1>
+                        <p class="welcome-desc">
+                            Your intelligent AI programming assistant, powered by the
+                            <strong>Xiaomi MiMo-V2.5-Pro</strong> model (309B MoE).
+                            Write, debug, explain, and optimize code across all languages.
+                        </p>
+                        <div class="welcome-suggestions">
+                            <button class="suggestion-chip" data-prompt="Write a Python function to sort a list using quicksort">
+                                🔄 Write a sort algorithm
+                            </button>
+                            <button class="suggestion-chip" data-prompt="Explain how Python decorators work with examples">
+                                📖 Explain a concept
+                            </button>
+                            <button class="suggestion-chip" data-prompt="Create a FastAPI REST API endpoint with CRUD operations">
+                                🚀 Build an API
+                            </button>
+                            <button class="suggestion-chip" data-prompt="Review this code for bugs: function add_item(item, items=[]) { items.append(item); return items; }">
+                                🔍 Review my code
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-container">
+                        <div class="input-wrapper">
+                            <textarea
+                                id="prompt-input"
+                                placeholder="Ask CodeMind to write, explain, or review code..."
+                                rows="1"
+                            ></textarea>
+                            <button id="send-btn" class="btn-send" title="Send">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Panel -->
+            <div class="side-panel">
+
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <label for="language-select">Programming Language</label>
+                    <select id="language-select">
+                        <option value="auto">🌐 Auto-detect</option>
+                        <option value="python" selected>🐍 Python</option>
+                        <option value="javascript">🟨 JavaScript</option>
+                        <option value="typescript">🔷 TypeScript</option>
+                        <option value="java">☕ Java</option>
+                        <option value="cpp">⚡ C++</option>
+                        <option value="csharp">#️⃣ C#</option>
+                        <option value="go">🔵 Go</option>
+                        <option value="rust">🦀 Rust</option>
+                        <option value="ruby">💎 Ruby</option>
+                        <option value="swift">🍎 Swift</option>
+                        <option value="kotlin">🟣 Kotlin</option>
+                        <option value="sql">🗄️ SQL</option>
+                        <option value="html">🌐 HTML/CSS</option>
+                        <option value="bash">⌨️ Bash/Shell</option>
+                    </select>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>⚡ Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" data-action="explain">
+                            <span class="icon">📖</span>
+                            Explain My Code
+                        </button>
+                        <button class="action-btn" data-action="review">
+                            <span class="icon">🔍</span>
+                            Code Review
+                        </button>
+                        <button class="action-btn" data-action="optimize">
+                            <span class="icon">⚡</span>
+                            Optimize Code
+                        </button>
+                    </div>
+
+                    <div style="margin-top:16px;">
+                        <h3>📊 Stats</h3>
+                        <div class="api-status" style="margin-top:8px;">
+                            <span id="status-dot" class="status-dot"></span>
+                            <span id="status-text">Checking connection...</span>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:8px; font-size:11px; color:var(--text-muted);">
+                            <span>🔋 Model: MiMo-V2.5-Pro</span>
+                            <span>📝 Tokens: 100T Plan</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
